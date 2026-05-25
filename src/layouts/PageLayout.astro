@@ -1,0 +1,57 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import Masthead from "../components/Masthead.astro";
+import SideNav from "../components/SideNav.astro";
+import Footer from "../components/Footer.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+
+interface Props {
+  title: string;
+  slug?: string;
+  description?: string;
+  showBreadcrumb?: boolean;
+  fullWidth?: boolean;
+}
+
+const {
+  title,
+  slug = "",
+  description,
+  showBreadcrumb = true,
+  fullWidth = false,
+} = Astro.props;
+
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+---
+
+<BaseLayout title={title} description={description}>
+  <Masthead />
+
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 w-full flex-1 py-6 lg:py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-6 lg:gap-8">
+      <aside class="lg:sticky lg:top-4 lg:self-start">
+        <SideNav currentPath={currentPath} />
+      </aside>
+
+      <main class={fullWidth ? "" : "min-w-0"}>
+        {
+          showBreadcrumb && slug && (
+            <Breadcrumb slug={slug} title={title} />
+          )
+        }
+        <article class="content-panel">
+          <header class="content-panel-header">
+            <h1>
+              {title}
+            </h1>
+          </header>
+          <div class="prose-wcvd">
+            <slot />
+          </div>
+        </article>
+      </main>
+    </div>
+  </div>
+
+  <Footer />
+</BaseLayout>

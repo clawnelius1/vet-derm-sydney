@@ -1,0 +1,71 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Masthead from "../components/Masthead.astro";
+import SideNav from "../components/SideNav.astro";
+import Footer from "../components/Footer.astro";
+import pages from "../data/pages.json";
+
+const home = (pages as any)[""];
+---
+
+<BaseLayout
+  title="Home"
+  description="Archived site for the 9th World Congress of Veterinary Dermatology, planned for Sydney, Australia, 20 to 24 October 2020."
+>
+  <Masthead />
+
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 w-full flex-1 py-6 lg:py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-6 lg:gap-8">
+      <aside class="lg:sticky lg:top-4 lg:self-start">
+        <SideNav currentPath="/" />
+      </aside>
+
+      <main class="min-w-0 space-y-6">
+        <section class="content-panel">
+          <header class="content-panel-header">
+          <p class="section-kicker">Sydney, Australia &middot; 20&ndash;24 October 2020</p>
+          <h2>
+            9<sup class="text-base">th</sup> World Congress of Veterinary Dermatology
+          </h2>
+          </header>
+          <div class="prose-wcvd max-w-3xl" set:html={home.body_html} />
+
+          <div class="feature-grid">
+            <a href="/welcome" class="feature-link">
+              <div class="feature-section">Home</div>
+              <div class="feature-title">Welcome</div>
+              <div class="feature-copy">From the organising committee</div>
+            </a>
+            <a href="/program" class="feature-link">
+              <div class="feature-section">Scientific Program</div>
+              <div class="feature-title">Program</div>
+              <div class="feature-copy">Wednesday schedule capture</div>
+            </a>
+            <a href="/speakers" class="feature-link">
+              <div class="feature-section">Scientific Program</div>
+              <div class="feature-title">Speakers</div>
+              <div class="feature-copy">Invited faculty</div>
+            </a>
+            <a href="/committee" class="feature-link">
+              <div class="feature-section">Home</div>
+              <div class="feature-title">Committee</div>
+              <div class="feature-copy">Congress organisers</div>
+            </a>
+            <a href="/social-program" class="feature-link">
+              <div class="feature-section">Delegate Information</div>
+              <div class="feature-title">Social Program</div>
+              <div class="feature-copy">Events and receptions</div>
+            </a>
+            <a href="/information" class="feature-link">
+              <div class="feature-section">Information</div>
+              <div class="feature-title">General Information</div>
+              <div class="feature-copy">Venue and visitor details</div>
+            </a>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <Footer />
+</BaseLayout>

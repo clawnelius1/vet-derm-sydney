@@ -1,0 +1,65 @@
+---
+import nav from "../data/navigation.json";
+
+interface Props {
+  currentPath?: string;
+}
+const { currentPath = "" } = Astro.props;
+
+const isActive = (href: string) => {
+  if (href === "/") return currentPath === "/";
+  return currentPath === href || currentPath.startsWith(href + "/");
+};
+
+const sectionOpen = (section: { href: string; children?: { href: string }[] }) => {
+  if (isActive(section.href)) return true;
+  return section.children?.some((c) => isActive(c.href)) ?? false;
+};
+---
+
+<nav aria-label="Site navigation" class="side-nav">
+  <ul class="space-y-1">
+    {
+      nav.map((section: any) => {
+        const open = sectionOpen(section);
+        const active = isActive(section.href);
+        return (
+          <li>
+            <details open={open} class="group">
+              <summary class={`side-nav-summary ${active ? "is-active" : ""}`}>
+                <a href={section.href} class="hover:underline flex-1">{section.label}</a>
+                {section.children && section.children.length > 0 && (
+                  <svg class="h-3 w-3 transition-transform group-open:rotate-90" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+                    <path d="M4 2l4 4-4 4V2z" />
+                  </svg>
+                )}
+              </summary>
+              {section.children && section.children.length > 0 && (
+                <ul class="side-nav-children">
+                  {section.children.map((child: any) => (
+                    <li>
+                      <a
+                        href={child.href}
+                        {...(child.external ? { target: "_blank", rel: "noopener" } : {})}
+                        class={`side-nav-child ${
+                          isActive(child.href)
+                            ? "is-active"
+                            : ""
+                        } ${child.emphasis ? "text-red-700 font-medium" : ""}`}
+                      >
+                        {child.label}
+                        {child.external && (
+                          <span class="ml-1 text-[10px] text-slate-400">PDF</span>
+                        )}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </details>
+          </li>
+        );
+      })
+    }
+  </ul>
+</nav>

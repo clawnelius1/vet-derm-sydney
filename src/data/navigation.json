@@ -1,0 +1,176 @@
+[
+  {
+    "label": "Home",
+    "href": "/",
+    "children": [
+      {
+        "label": "Welcome",
+        "href": "/welcome"
+      },
+      {
+        "label": "Host",
+        "href": "/host"
+      },
+      {
+        "label": "Committee",
+        "href": "/committee"
+      },
+      {
+        "label": "Contact Us",
+        "href": "/contact"
+      },
+      {
+        "label": "Site Map",
+        "href": "/site-map"
+      }
+    ]
+  },
+  {
+    "label": "Delegate Information",
+    "href": "/registration",
+    "children": [
+      {
+        "label": "Photo Competition",
+        "href": "/photo-competition"
+      },
+      {
+        "label": "Registration",
+        "href": "/registration"
+      },
+      {
+        "label": "Accommodation",
+        "href": "/accommodation"
+      },
+      {
+        "label": "Social Program",
+        "href": "/social-program"
+      },
+      {
+        "label": "Visa Information",
+        "href": "/visa-information"
+      },
+      {
+        "label": "Privacy Policy",
+        "href": "/privacy-policy"
+      },
+      {
+        "label": "Cancellation Terms and Conditions",
+        "href": "/cancellation"
+      }
+    ]
+  },
+  {
+    "label": "Scientific Program",
+    "href": "/program",
+    "children": [
+      {
+        "label": "Call for Abstracts",
+        "href": "/call-for-abstracts"
+      },
+      {
+        "label": "Program",
+        "href": "/program"
+      },
+      {
+        "label": "Program Overview",
+        "href": "/program-overview"
+      },
+      {
+        "label": "Themes",
+        "href": "/themes"
+      },
+      {
+        "label": "Speakers",
+        "href": "/speakers"
+      },
+      {
+        "label": "FAQs",
+        "href": "/faqs"
+      },
+      {
+        "label": "Workshops",
+        "href": "/workshops"
+      },
+      {
+        "label": "Wetlabs",
+        "href": "/wetlabs"
+      },
+      {
+        "label": "Feline Program",
+        "href": "/feline-program"
+      },
+      {
+        "label": "Equine Program",
+        "href": "/equine-program"
+      },
+      {
+        "label": "Wildlife Program",
+        "href": "/wildlife-program"
+      },
+      {
+        "label": "Accompanying Persons Program",
+        "href": "/accompanying-persons"
+      }
+    ]
+  },
+  {
+    "label": "Information",
+    "href": "/information",
+    "children": [
+      {
+        "label": "General Information",
+        "href": "/information"
+      },
+      {
+        "label": "Travel Tips",
+        "href": "/travel-tips"
+      },
+      {
+        "label": "ICC Sydney",
+        "href": "/icc-sydney"
+      },
+      {
+        "label": "Getting to the Venue",
+        "href": "/transport-options"
+      },
+      {
+        "label": "Venue",
+        "href": "/venue"
+      },
+      {
+        "label": "Destination",
+        "href": "/destination"
+      },
+      {
+        "label": "Related Meetings",
+        "href": "/related-meetings"
+      },
+      {
+        "label": "Must Do in Sydney",
+        "href": "/must-do-sydney"
+      },
+      {
+        "label": "Must Do Outside Sydney",
+        "href": "/must-do-outside-sydney"
+      },
+      {
+        "label": "Dining on a Budget",
+        "href": "/dining-on-a-budget"
+      }
+    ]
+  },
+  {
+    "label": "News",
+    "href": "/newsletters",
+    "children": [
+      {
+        "label": "Newsletters",
+        "href": "/newsletters"
+      },
+      {
+        "label": "Updates from the Publicity Committee",
+        "href": "/updates"
+      }
+    ]
+  }
+]

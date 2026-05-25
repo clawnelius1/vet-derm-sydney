@@ -1,0 +1,52 @@
+---
+import nav from "../data/navigation.json";
+
+interface Props {
+  slug: string;
+  title: string;
+}
+const { slug, title } = Astro.props;
+
+function findCrumbs(): { label: string; href: string }[] {
+  const crumbs: { label: string; href: string }[] = [];
+  const target = "/" + slug;
+  for (const section of nav as any[]) {
+    if (section.href === target) {
+      crumbs.push({ label: section.label, href: section.href });
+      return crumbs;
+    }
+    if (section.children) {
+      for (const child of section.children) {
+        if (child.href === target) {
+          crumbs.push({ label: section.label, href: section.href });
+          crumbs.push({ label: child.label, href: child.href });
+          return crumbs;
+        }
+      }
+    }
+  }
+  return [{ label: title, href: target }];
+}
+
+const crumbs = findCrumbs();
+---
+
+<nav aria-label="Breadcrumb" class="text-xs text-slate-500 mb-4">
+  <ol class="flex flex-wrap items-center gap-1.5">
+    <li><a href="/" class="hover:text-wcvd-700">Home</a></li>
+    {
+      crumbs.map((c, i) => (
+        <>
+          <li aria-hidden="true" class="text-slate-300">›</li>
+          <li>
+            {i === crumbs.length - 1 ? (
+              <span class="text-wcvd-800 font-medium">{c.label}</span>
+            ) : (
+              <a href={c.href} class="hover:text-wcvd-700">{c.label}</a>
+            )}
+          </li>
+        </>
+      ))
+    }
+  </ol>
+</nav>

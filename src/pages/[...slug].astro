@@ -1,0 +1,68 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+import pages from "../data/pages.json";
+import nav from "../data/navigation.json";
+
+export async function getStaticPaths() {
+  const all: any = pages;
+  return Object.entries(all)
+    .filter(([key]) => key !== "")
+    .map(([slug, data]: [string, any]) => ({
+      params: { slug },
+      props: { data, slug },
+    }));
+}
+
+const { data, slug } = Astro.props;
+
+function findChildren(): { label: string; href: string; external?: boolean }[] {
+  const target = "/" + slug;
+  for (const section of nav as any[]) {
+    if (section.href === target) return section.children ?? [];
+  }
+  return [];
+}
+
+const children = findChildren();
+const isStub = !data.body_html || data.body_html.replace(/<[^>]+>/g, "").trim().length < 20;
+---
+
+<PageLayout title={data.title} slug={slug} description={`${data.title} — WCVD9 Sydney 2020`}>
+  {
+    !isStub && (
+      <div set:html={data.body_html} />
+    )
+  }
+
+  {
+    isStub && children.length > 0 && (
+      <>
+        <p class="text-slate-600 mb-4">
+          This section gathers the pages below from the original site.
+        </p>
+        <ul class="grid sm:grid-cols-2 gap-2 list-none p-0">
+          {children.map((c) => (
+            <li>
+              <a
+                href={c.href}
+                {...(c.external ? { target: "_blank", rel: "noopener" } : {})}
+                class="block p-3 rounded-md border border-slate-200 hover:border-wcvd-400 hover:bg-wcvd-50 transition"
+              >
+                <span class="font-medium text-wcvd-800">{c.label}</span>
+                {c.external && <span class="ml-1 text-[10px] text-slate-400 align-top">PDF</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </>
+    )
+  }
+
+  {
+    isStub && children.length === 0 && (
+      <p class="text-slate-500 italic">
+        The original WCVD9 site listed this page but had not yet published content here when the site was archived.
+      </p>
+    )
+  }
+</PageLayout>
